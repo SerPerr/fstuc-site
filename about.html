@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | FSTUC Racing Team</title>
+<meta name="description" content="The story of FSTUC, the Formula Student team of the Technical University of Crete: our history, our results and how the team is organised.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/about.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="FSTUC home"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <div class="menu" id="menu">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" data-i18n="home">Home</a>
+      <a href="about.html" aria-current="page" data-i18n="about">About</a>
+      <a href="cars.html" data-i18n="cars">Racing Cars</a>
+      <a href="sponsors.html" data-i18n="sponsors">Sponsors</a>
+      <a href="subteams.html" data-i18n="subteams">Sub Teams</a>
+      <a href="members.html" data-i18n="members">Members</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button><button data-lang="el" aria-pressed="false">Ελληνικά</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Page banner: put a photo at img/about-hero.jpg -->
+  <section class="p-hero" style="background-image:url(img/about-hero.jpg)">
+    <div class="p-ghost" aria-hidden="true">FSTUC</div>
+    <div class="wrap p-hero-text">
+      <h1 data-i18n="aboutT1">About FS TUC</h1>
+      <p class="p-sub" data-i18n="aboutT2">Racing Team</p>
+      <p class="p-intro" data-i18n="aboutIntro">Welcome to FS TUC Racing Team! We are a passionate team of engineering students from Chania, Crete, with a 5-year journey in the Formula Student competition. Our dedication and commitment drive us to constantly improve and strive for excellence in the world of motorsport.</p>
+    </div>
+  </section>
+
+  <!-- Who we are -->
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <h2 class="title reveal" data-i18n="whoTitle">Who we are</h2>
+        <p class="lead reveal" style="--d:.1s" data-i18n="who1">FSTUC is the Formula Student team of the Technical University of Crete in Chania: a group of students who design, build and race a single-seater race car every season.</p>
+        <p class="reveal" style="--d:.2s" data-i18n="who2">The team was founded in November 2020 by two students, Sergios Stergiou and Pavlos Marakis, and became an official student organisation of the university in 2022. Today more than 50 students from every school of the university work together in our workshop at TurboLab, on the Kounoupidiana campus.</p>
+        <p class="reveal" style="--d:.3s" data-i18n="who3">Formula Student is the largest engineering competition for university students in Europe. Teams are judged on the design, cost and business plan of their car, and then on track in acceleration, skidpad, autocross and endurance.</p>
+      </div>
+      <!-- Put a team photo at img/about-team.jpg -->
+      <div class="photo reveal from-right" style="background-image:url(img/about-team.jpg)" role="img" aria-label="The FSTUC team"></div>
+    </div>
+  </section>
+
+  <!-- Numbers -->
+  <section class="numbers">
+    <div class="wrap">
+      <div class="reveal"><b>2020</b><span data-i18n="n1">Founded in Chania</span></div>
+      <div class="reveal" style="--d:.1s"><b data-count="4">4</b><span data-i18n="n2">Cars designed and built</span></div>
+      <div class="reveal" style="--d:.2s"><b data-count="5">5</b><span data-i18n="n3">International competitions</span></div>
+      <div class="reveal" style="--d:.3s"><b data-count="50" data-suffix="+">50+</b><span data-i18n="n4">Students on the team</span></div>
+    </div>
+  </section>
+
+  <!-- History: the whole story on one line, cards alternating above and below -->
+  <section class="block grey journey">
+    <div class="wrap"><h2 class="title reveal" data-i18n="histTitle">Our journey so far</h2></div>
+    <div class="tl" id="tl">
+      <div class="tl-line" aria-hidden="true"></div>
+      <article class="tl-card top" style="--c:1">
+        <span class="tl-year">2020</span>
+        <h3 data-i18n="t20h">Foundation of FS TUC Racing Team</h3>
+        <p data-i18n="t20">The team is founded in November 2020 by two students and starts the research and design work for its first car. The first recruitment follows in December.</p>
+      </article>
+      <article class="tl-card bottom" style="--c:2">
+        <span class="tl-year">2021</span>
+        <h3 data-i18n="t21h">Growing the team</h3>
+        <p data-i18n="t21">The team grows quickly, organises into departments and secures its first sponsors and resources, moving closer to building its first car.</p>
+      </article>
+      <article class="tl-card top" style="--c:3">
+        <span class="tl-year">2022</span>
+        <h3 data-i18n="t22h">Official student organisation</h3>
+        <p data-i18n="t22">FSTUC becomes an official student organisation of the Technical University of Crete, giving the team a solid base to build on.</p>
+      </article>
+      <article class="tl-card bottom" style="--c:4">
+        <span class="tl-year">2023</span>
+        <h3 data-i18n="t23h">First car, first competition</h3>
+        <p data-i18n="t23">Our first car takes to the track at our first ever competition, Formula SAE Italy.</p>
+      </article>
+      <article class="tl-card top" style="--c:5">
+        <span class="tl-year">2024</span>
+        <h3 data-i18n="t24h">Back in Italy</h3>
+        <p data-i18n="t24">Back at Formula SAE Italy with our second car and a more experienced team, finishing 4th in the Business Plan event.</p>
+      </article>
+      <article class="tl-card bottom" style="--c:6">
+        <span class="tl-year">2025</span>
+        <h3 data-i18n="t25h">Podium finish</h3>
+        <p data-i18n="t25">Our third car completes a full season at FS Alpe Adria and Formula IHU (FS Greece), where we finish 3rd overall and 1st in both Business Plan and Cost &amp; Manufacturing.</p>
+      </article>
+      <article class="tl-card top" style="--c:7">
+        <span class="tl-year">2026</span>
+        <h3 data-i18n="t26h">Selene</h3>
+        <p data-i18n="t26">Our fourth car, Selene, races at Formula Student Austria on the Red Bull Ring.</p>
+      </article>
+    </div>
+  </section>
+
+   <!-- Competitions & achievements -->
+  <section class="block results-sec">
+    <div class="wrap">
+      <h2 class="title reveal" data-i18n="resTitle">Competitions &amp; achievements</h2>
+
+      <div class="best reveal" style="--d:.1s">
+        <div class="best-pos">3<sup data-i18n="sfx3">rd</sup></div>
+        <div class="best-info">
+          <p class="best-label" data-i18n="bestTag">Our best result</p>
+          <h3>Formula Student Greece 2025</h3>
+          <p data-i18n="bestSub">3rd place overall</p>
+        </div>
+        <ul class="best-awards">
+          <li><b data-i18n="o1">1st</b><span data-i18n="lBpFull">Business Plan</span></li>
+          <li><b data-i18n="o1">1st</b><span data-i18n="lCmFull">Cost &amp; Manufacturing</span></li>
+          <li><b data-i18n="o2">2nd</b><span data-i18n="lEdFull">Engineering Design</span></li>
+        </ul>
+      </div>
+
+      <!-- Where we've raced: every competition, oldest first -->
+      <div class="sub-head reveal">
+        <h3 data-i18n="whereTitle">Where we've raced</h3>
+        <p class="sum">
+          <span><b>5</b> <i data-i18n="sComp">competitions</i></span>
+          <span><b>4</b> <i data-i18n="sCountry">countries</i></span>
+          <span><b>4</b> <i data-i18n="sCars">cars</i></span>
+        </p>
+      </div>
+      <ol class="comps">
+        <li class="comp reveal" style="--d:0.00s">
+          <span class="comp-year">2023</span>
+          <b>Formula SAE Italy</b>
+          <span class="comp-place" data-i18n="pIT">Italy</span>
+          <span class="comp-car"><i data-i18n="lCar">Car</i> FSTUC 2023</span>
+        </li>
+        <li class="comp reveal" style="--d:0.08s">
+          <span class="comp-year">2024</span>
+          <b>Formula SAE Italy</b>
+          <span class="comp-place" data-i18n="pIT">Italy</span>
+          <span class="comp-car"><i data-i18n="lCar">Car</i> FSTUC 2024</span>
+        </li>
+        <li class="comp reveal" style="--d:0.16s">
+          <span class="comp-year">2025</span>
+          <b>FS Alpe Adria</b>
+          <span class="comp-place" data-i18n="pHR">Croatia</span>
+          <span class="comp-car"><i data-i18n="lCar">Car</i> FSTUC 2025</span>
+        </li>
+        <li class="comp reveal" style="--d:0.24s">
+          <span class="comp-year">2025</span>
+          <b>Formula Student Greece</b>
+          <span class="comp-place" data-i18n="pGR">Greece</span>
+          <span class="comp-car"><i data-i18n="lCar">Car</i> FSTUC 2025</span>
+        </li>
+        <li class="comp reveal" style="--d:0.32s">
+          <span class="comp-year">2026</span>
+          <b>Formula Student Austria</b>
+          <span class="comp-place" data-i18n="pAT">Red Bull Ring, Austria</span>
+          <span class="comp-car"><i data-i18n="lCar">Car</i> Selene</span>
+        </li>
+      </ol>
+
+      <!-- Highlights: the best placings in individual events -->
+      <div class="sub-head reveal"><h3 data-i18n="hiTitle">Highlights</h3></div>
+      <ul class="hi">
+        <li class="reveal" style="--d:0.00s"><b data-i18n="o1">1st</b><span data-i18n="lBpFull">Business Plan</span><small>FS Greece 2025</small></li>
+        <li class="reveal" style="--d:0.08s"><b data-i18n="o1">1st</b><span data-i18n="lCmFull">Cost &amp; Manufacturing</span><small>FS Greece 2025</small></li>
+        <li class="reveal" style="--d:0.16s"><b data-i18n="o2">2nd</b><span data-i18n="lEdFull">Engineering Design</span><small>FS Greece 2025</small></li>
+        <li class="reveal" style="--d:0.24s"><b data-i18n="o4">4th</b><span data-i18n="lBpFull">Business Plan</span><small>FSAE Italy 2024</small></li>
+        <li class="reveal" style="--d:0.32s"><b data-i18n="o7">7th</b><span data-i18n="lCmFull">Cost &amp; Manufacturing</span><small>FS Alpe Adria 2025</small></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-brand"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span>
+      <p data-i18n="fAbout">Formula Student team of the Technical University of Crete.</p></div>
+    <div><h4 data-i18n="fContact">Contact</h4>
+      <p>fs@tuc.gr<br>fstuc-marketing@tuc.gr</p>
+      <p data-i18n="fAddress">Technical University of Crete, Kounoupidiana, 731 00 Chania, Greece</p></div>
+    <div><h4 data-i18n="fFollow">Follow us</h4>
+      <p><a href="https://www.instagram.com/fs_tuc">Instagram</a><br><a href="https://www.tiktok.com/@fs_tuc">TikTok</a><br><a href="https://www.youtube.com/@fstuc2666">YouTube</a><br><a href="https://gr.linkedin.com/company/fs-tuc">LinkedIn</a></p></div>
+  </div>
+  <p class="copy">© FSTUC Racing Team</p>
+</footer>
+
+<script src="js/about.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

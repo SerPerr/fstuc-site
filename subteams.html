@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sub Teams | FSTUC Racing Team</title>
+<meta name="description" content="How FSTUC, the Formula Student team of the Technical University of Crete, is organised: three departments and nine sub-teams.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/subteams.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="page">
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="FSTUC home"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <div class="menu" id="menu">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" data-i18n="home">Home</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="cars.html" data-i18n="cars">Racing Cars</a>
+      <a href="sponsors.html" data-i18n="sponsors">Sponsors</a>
+      <a href="subteams.html" aria-current="page" data-i18n="subteams">Sub Teams</a>
+      <a href="members.html" data-i18n="members">Members</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button><button data-lang="el" aria-pressed="false">Ελληνικά</button>
+    </div>
+  </div>
+</header>
+
+<main>
+    <!-- 1. Banner: photo at img/subteams-hero.jpg (shown in black & white) -->
+  <section class="p-hero" style="background-image:url(img/subteams-hero.jpg)">
+    <div class="p-ghost" aria-hidden="true">FSTUC</div>
+    <div class="wrap p-hero-text">
+      <h1 data-i18n="stT1">Sub Teams</h1>
+      <p class="p-sub">Engineer your passion</p>
+      <p class="p-intro" data-i18n="stIntro">FSTUC is driven by dedicated sub-teams, each specializing in areas like design, manufacturing, electronics and business, all working together for the performance of one car.</p>
+    </div>
+  </section>
+
+  <!-- 2. How the team is organised: built from the list in js/subteams.js -->
+  <section class="st-org">
+    <div class="wrap">
+      <p class="s-eyebrow reveal" data-i18n="orgEyebrow">The structure</p>
+      <h2 class="s-title reveal" style="--d:.1s" data-i18n="orgTitle">How the team works</h2>
+      <p class="s-intro reveal" style="--d:.2s" data-i18n="orgIntro">Three departments, nine sub-teams and one goal: a car on the grid every season.</p>
+
+      <div class="org">
+        <div class="org-lead reveal">
+          <span data-i18n="leaderRole">Team Leader</span>
+        <b data-i18n="leaderName">Serafeim Pergantas</b>
+        </div>
+        <div class="org-depts" id="orgDepts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The sub-teams one by one: built from the list in js/subteams.js -->
+  <section class="st-explore" id="explore">
+    <div class="wrap">
+      <p class="s-eyebrow reveal" data-i18n="expEyebrow">Up close</p>
+      <h2 class="s-title reveal" style="--d:.1s" data-i18n="expTitle">What each sub-team does</h2>
+      <div class="st-box reveal" style="--d:.2s">
+        <div class="st-nav" id="stNav" role="tablist" aria-label="Sub-teams"></div>
+        <div class="st-panels" id="stPanels"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Join: photo at img/subteams-join.jpg -->
+  <section class="st-join" style="background-image:url(img/subteams-join.jpg)">
+    <div class="wrap reveal">
+      <p class="s-eyebrow" data-i18n="joinEyebrow">Shaping the future of racing</p>
+      <h2 data-i18n="joinTitle">Want to be part of the story?</h2>
+      <p data-i18n="joinText">We are always looking for driven and talented people to join us in our pursuit of racing excellence. If you are passionate about motorsport and want to be part of a winning team, we want to hear from you.</p>
+      <div class="st-btns">
+        <a class="st-btn" href="members.html" data-i18n="joinTeam">Join the team</a>
+        <a class="st-btn ghost" href="sponsors.html" data-i18n="joinSponsor">Become a sponsor</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-brand"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span>
+      <p data-i18n="fAbout">Formula Student team of the Technical University of Crete.</p></div>
+    <div><h4 data-i18n="fContact">Contact</h4>
+      <p>fs@tuc.gr<br>fstuc-marketing@tuc.gr</p>
+      <p data-i18n="fAddress">Technical University of Crete, Kounoupidiana, 731 00 Chania, Greece</p></div>
+    <div><h4 data-i18n="fFollow">Follow us</h4>
+      <p><a href="https://www.instagram.com/fs_tuc">Instagram</a><br><a href="https://www.tiktok.com/@fs_tuc">TikTok</a><br><a href="https://www.youtube.com/@fstuc2666">YouTube</a><br><a href="https://gr.linkedin.com/company/fs-tuc">LinkedIn</a></p></div>
+  </div>
+  <p class="copy">© FSTUC Racing Team</p>
+</footer>
+
+<script src="js/subteams.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

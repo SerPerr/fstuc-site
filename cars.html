@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racing Cars | FSTUC Racing Team</title>
+<meta name="description" content="Every Formula Student car built by FSTUC, the team of the Technical University of Crete, with its specifications.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/cars.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body class="page">
+
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="FSTUC home"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <div class="menu" id="menu">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" data-i18n="home">Home</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="cars.html" aria-current="page" data-i18n="cars">Racing Cars</a>
+      <a href="sponsors.html" data-i18n="sponsors">Sponsors</a>
+      <a href="subteams.html" data-i18n="subteams">Sub Teams</a>
+      <a href="members.html" data-i18n="members">Members</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button><button data-lang="el" aria-pressed="false">Ελληνικά</button>
+    </div>
+  </div>
+</header>
+
+<main>
+    <!-- Banner: photo at img/cars-banner.jpg (same look as About, Sub Teams, Sponsors) -->
+  <section class="p-hero" style="background-image:url(img/cars-banner.jpg)">
+    <div class="p-ghost" aria-hidden="true">FSTUC</div>
+    <div class="wrap p-hero-text">
+      <h1 data-i18n="cars">Racing Cars</h1>
+      <p class="p-sub">FSTUC Racing Team</p>
+      <p class="p-intro" data-i18n="luSub">Every car we have designed and built, from our first in 2023 to Selene. Pick one to see it up close.</p>
+    </div>
+  </section>
+
+  <!-- Line-up: the cars drive in one by one when you scroll to them (built from the list in js/cars.js) -->
+  <section class="lineup" id="lineup">
+    <div class="lu-glow" aria-hidden="true"></div>
+    <div class="wrap lu-head">
+         <h2 class="lu-title"><span data-i18n="luT1">4 seasons.</span> <span data-i18n="luT2">4 cars.</span></h2>
+    </div>
+    <div class="wrap lu-wide">
+      <div class="lu-row" id="luRow"></div>
+    </div>
+    <div class="lu-floor" aria-hidden="true"></div>
+    <a class="lu-cue" href="#showroom"><span data-i18n="luCta">Explore the cars</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+  </section>
+
+  <!-- Showroom: the cars are listed in js/cars.js -->
+  <section class="showroom" id="showroom" aria-roledescription="carousel" aria-label="Our cars">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="ghost-year" id="ghostYear" aria-hidden="true">2023</div>
+
+    <div class="stage wrap">
+      <div class="car-info">
+        <h2 class="car-title"><span class="fs">FS</span>TUC <span class="yr" id="carYear">2023</span></h2>
+        <p class="car-name" id="carName"></p>
+
+        <dl class="specs" id="specs">
+          <div class="spec"><dt>0–100 km/h</dt><dd><b data-k="acc">–</b><small>s</small></dd><span class="delta" data-d="acc"></span></div>
+          <div class="spec"><dt data-i18n="sTop">Top speed</dt><dd><b data-k="top">–</b><small>km/h</small></dd><span class="delta" data-d="top"></span></div>
+          <div class="spec"><dt data-i18n="sWeight">Weight</dt><dd><b data-k="weight">–</b><small>kg</small></dd><span class="delta" data-d="weight"></span></div>
+          <div class="spec"><dt data-i18n="sHp">Power</dt><dd><b data-k="hp">–</b><small>hp</small></dd><span class="delta" data-d="hp"></span></div>
+          <div class="spec"><dt data-i18n="sTq">Torque</dt><dd><b data-k="tq">–</b><small>Nm</small></dd><span class="delta" data-d="tq"></span></div>
+          <div class="spec"><dt data-i18n="sTrans">Transmission</dt><dd class="txt" data-i18n="sTransVal">RWD, 6-speed sequential gearbox</dd></div>
+        </dl>
+        <p class="soon" id="soon" data-i18n="soon" hidden>Specifications coming soon.</p>
+      </div>
+
+      <div class="car-visual" id="carVisual">
+        <div class="speedlines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <!-- Shown only when a car photo is missing -->
+        <svg class="car-ghost" viewBox="0 0 900 300" aria-hidden="true">
+          <path d="M250 236 L700 236 Q770 238 790 250 L760 258 L250 258 Z M300 236 L345 186 Q400 168 470 168 L560 186 L700 232 M240 236 L262 198 L330 196 M392 236 L398 128 L436 128 L446 176 M92 96 L92 196 M92 96 L196 104 M98 122 L196 126 M150 150 L238 222 M690 268 L846 266 L850 248"/>
+          <circle cx="210" cy="234" r="48"/><circle cx="655" cy="234" r="48"/><circle cx="440" cy="150" r="19"/>
+        </svg>
+        <img id="carImg" src="" alt="">
+        <div class="car-shadow" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="picker wrap">
+      <button class="pk-arrow" id="prevCar" aria-label="Previous car"><svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg></button>
+      <div class="pk-list" id="pickList"></div>
+      <button class="pk-arrow" id="nextCar" aria-label="Next car"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </section>
+
+  <!-- The people behind the cars: put the team photo at img/cars-hero.jpg -->
+  <section class="crew" style="background-image:url(img/cars-hero.jpg)">
+    <div class="wrap crew-text reveal">
+      <h2 data-i18n="crewTitle">The people behind the cars</h2>
+      <p data-i18n="crewText">More than 50 students from every school of the Technical University of Crete design, build and race each car.</p>
+      <a class="crew-link" href="members.html" data-i18n="crewLink">Meet the team</a>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-brand"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span>
+      <p data-i18n="fAbout">Formula Student team of the Technical University of Crete.</p></div>
+    <div><h4 data-i18n="fContact">Contact</h4>
+      <p>fs@tuc.gr<br>fstuc-marketing@tuc.gr</p>
+      <p data-i18n="fAddress">Technical University of Crete, Kounoupidiana, 731 00 Chania, Greece</p></div>
+    <div><h4 data-i18n="fFollow">Follow us</h4>
+      <p><a href="https://www.instagram.com/fs_tuc">Instagram</a><br><a href="https://www.tiktok.com/@fs_tuc">TikTok</a><br><a href="https://www.youtube.com/@fstuc2666">YouTube</a><br><a href="https://gr.linkedin.com/company/fs-tuc">LinkedIn</a></p></div>
+  </div>
+  <p class="copy">© FSTUC Racing Team</p>
+</footer>
+
+<script src="js/cars.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+/* About page only */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.photo{aspect-ratio:4/3;background:#ddd center/cover no-repeat;filter:grayscale(1);border-radius:14px;box-shadow:0 24px 48px -24px #00000059}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+
+.numbers{background:#111;color:#fff;padding:44px 0}
+.numbers .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.numbers b{display:block;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(36px,4.5vw,56px);line-height:1;color:var(--red)}
+.numbers span{display:block;margin-top:8px;color:#ccc;font-size:15px}
+@media (max-width:700px){.numbers .wrap{grid-template-columns:1fr 1fr;row-gap:32px}}
+
+/* ---------- timeline: every year on one line, cards alternating above and below ---------- */
+.journey{background:#e4e4e4;overflow:hidden}
+.journey .wrap{max-width:1600px}  /* title lines up with the timeline */
+.tl{position:relative;max-width:1600px;margin:0 auto;padding:12px var(--side) 0;
+  /* the two 1fr rows come out the same height, so every card is the same size */
+  display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:1fr 96px 1fr;column-gap:clamp(24px,2.6vw,48px)}
+.tl-line{grid-row:2;grid-column:1/-1;align-self:center;height:2px;background:#1a1a1a;transform-origin:left}
+
+/* card n sits at column n and is two columns wide; odd cards above, even cards below */
+.tl-card{grid-column:var(--c)/span 2;position:relative;background:#fff;border-radius:12px;padding:24px 24px 26px;
+  box-shadow:0 1px 2px #0000000d,0 14px 34px -12px #00000033}
+.tl-card.top{grid-row:1}
+.tl-card.bottom{grid-row:3}
+/* connector + node on the line */
+.tl-card:before{content:"";position:absolute;left:30px;width:2px;height:48px;background:#1a1a1a}
+.tl-card:after{content:"";position:absolute;left:23px;width:16px;height:16px;border-radius:50%;background:var(--red);
+  box-shadow:0 0 0 5px #e4e4e4,0 0 0 7px var(--red)}
+.tl-card.top:before{top:100%}.tl-card.top:after{top:calc(100% + 40px)}
+.tl-card.bottom:before{bottom:100%}.tl-card.bottom:after{bottom:calc(100% + 40px)}
+
+.tl-year{display:block;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:30px;line-height:1;color:var(--red);margin-bottom:12px}
+.tl-card h3{font-family:Orbitron,"Arial Black",sans-serif;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;line-height:1.4;
+  margin:0 0 10px;padding-bottom:12px;border-bottom:1px solid #e6e6e6;min-height:calc(2.8em + 13px)}  /* room for 2 lines, so the dividers line up */
+.tl-card p{font-size:14px;line-height:1.65;margin:0;color:#333}
+
+/* when the timeline scrolls into view: the line draws itself, then the years pop in one after the other */
+.js .tl-line{transform:scaleX(0);transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.js .tl-card{opacity:0;transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:calc(.2s + var(--c) * .18s)}
+.js .tl-card.top{transform:translateY(-22px)}.js .tl-card.bottom{transform:translateY(22px)}
+.js .tl-card:after{transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1);transition-delay:calc(.4s + var(--c) * .18s)}
+.tl.go .tl-line{transform:none}
+.tl.go .tl-card,.tl.go .tl-card.top,.tl.go .tl-card.bottom{opacity:1;transform:none}
+.tl.go .tl-card:after{transform:scale(1)}
+
+/* tablets and phones: the line runs down the left side */
+@media (max-width:1000px){
+  .tl{display:block;padding:8px var(--side) 0 calc(var(--side) + 40px)}
+  .tl-line{position:absolute;left:calc(var(--side) + 7px);top:0;bottom:22px;width:2px;height:auto;align-self:stretch;transform-origin:top}
+  .js .tl-line{transform:scaleY(0)}
+  .tl.go .tl-line{transform:none}
+  .tl-card{margin-bottom:22px}
+  .tl-card:before,.tl-card.top:before,.tl-card.bottom:before{top:30px;bottom:auto;left:-32px;width:32px;height:2px}
+  .tl-card:after,.tl-card.top:after,.tl-card.bottom:after{top:23px;bottom:auto;left:-40px}
+  .js .tl-card.top,.js .tl-card.bottom{transform:translateX(22px)}
+  .tl.go .tl-card.top,.tl.go .tl-card.bottom{transform:none}
+  .tl-card{transition-delay:calc(.1s + var(--c) * .1s)}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .tl-line,.js .tl-card,.js .tl-card:after{transition:none;transform:none;opacity:1}
+}
+
+/* ---------- results ---------- */
+.results-sec{background:#0f0f10;color:#fff}
+.results-sec .title{color:#fff}
+.results-sec .small{color:#6f6f75;margin-top:18px}
+
+/* best result: one solid red block */
+.best{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(20px,4vw,56px);
+  background:var(--red);border-radius:4px;padding:clamp(24px,3.5vw,40px) clamp(24px,4vw,48px);margin-bottom:56px}
+.best-pos{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(72px,10vw,128px);line-height:.9}
+.best-pos sup{font-size:.32em;vertical-align:top;margin-left:2px}
+.best-label{margin:0 0 4px;font-size:15px;color:#ffd5d7}
+.best-info h3{font-family:Orbitron,"Arial Black",sans-serif;font-size:clamp(20px,2.3vw,28px);line-height:1.2;margin:0 0 6px}
+.best-info p:last-child{margin:0;color:#ffe9ea}
+.best-awards{list-style:none;margin:0;padding:0 0 0 clamp(20px,3vw,40px);border-left:1px solid #ffffff59;display:grid;gap:10px}
+.best-awards li{display:flex;align-items:baseline;gap:12px;font-size:15px;white-space:nowrap}
+.best-awards b{font-family:Orbitron,"Arial Black",sans-serif;font-size:17px;min-width:42px}
+@media (max-width:900px){
+  .best{grid-template-columns:auto minmax(0,1fr)}
+  .best-awards{grid-column:1/-1;border-left:0;border-top:1px solid #ffffff59;padding:18px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
+}
+/* sub-headings inside the section */
+.sub-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin:0 0 22px;padding-bottom:14px;border-bottom:1px solid #2a2a2e}
+.sub-head h3{margin:0;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(16px,1.5vw,20px);letter-spacing:.04em}
+.sum{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;color:#9a9aa0;font-size:15px;max-width:none}
+.sum b{font-family:Orbitron,"Arial Black",sans-serif;color:#fff;font-size:20px;margin-right:4px}
+.sum i{font-style:normal}
+
+/* where we've raced: one card per competition */
+.comps{list-style:none;margin:0 0 64px;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.comp{position:relative;display:flex;flex-direction:column;gap:4px;padding:20px 20px 22px;background:#17171a;border-radius:4px;transition:background .25s}
+.comp:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:var(--red);transform:scaleX(.18);transform-origin:left;transition:transform .35s}
+.comp:hover{background:#1d1d21}
+.comp:hover:before{transform:scaleX(1)}
+.comp-year{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:26px;line-height:1;color:#fff;margin-bottom:10px}
+.comp b{font-size:16px;font-weight:700;line-height:1.3}
+.comp-place{color:#9a9aa0;font-size:14px}
+.comp-car{margin-top:auto;padding-top:14px;font-size:13px;color:#cfcfd4}
+.comp-car i{font-style:normal;color:#77777d;margin-right:4px}
+
+/* highlights: best placings in individual events */
+.hi{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.hi li{display:flex;flex-direction:column;gap:6px;padding:4px 0 0 18px;border-left:2px solid var(--red)}
+.hi b{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(28px,2.6vw,38px);line-height:1}
+.hi span{font-weight:600;font-size:15px;line-height:1.35}
+.hi small{color:#8a8a90;font-size:13px}
+
+@media (max-width:1000px){
+  .comps{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hi{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+}
+@media (max-width:600px){
+  .comps,.hi{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.comp,.comp:before{transition:none}}

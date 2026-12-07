@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FSTUC Racing Team</title>
+<meta name="description" content="FSTUC, the Formula Student team of the Technical University of Crete in Chania.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Orbitron:wght@900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/home.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="FSTUC home"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+  <div class="menu" id="menu">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" aria-current="page" data-i18n="home">Home</a>
+      <a href="about.html" data-i18n="about">About</a>
+      <a href="cars.html" data-i18n="cars">Racing Cars</a>
+      <a href="sponsors.html" data-i18n="sponsors">Sponsors</a>
+      <a href="subteams.html" data-i18n="subteams">Sub Teams</a>
+      <a href="members.html" data-i18n="members">Members</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">English</button><button data-lang="el" aria-pressed="false">Ελληνικά</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Video -->
+  <section class="hero">
+    <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+      <source src="video/hero.mp4" type="video/mp4">
+    </video>
+    <div class="shade"></div>
+    <h1><b>FS</b>TUC<span>Racing Team</span></h1>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <!-- 2. Who we are -->
+  <section class="h-split">
+    <div class="h-text">
+      <p class="h-eyebrow reveal" data-i18n="whoEyebrow">Formula Student</p>
+      <h2 class="h-title reveal" style="--d:.1s" data-i18n="whoTitle">Students who design, build and race their own car</h2>
+      <p class="reveal" style="--d:.2s" data-i18n="whoFs">Formula Student is an international engineering competition where university teams design, build and race a single-seater, judged by industry experts on performance, cost and engineering.</p>
+      <p class="reveal" style="--d:.3s" data-i18n="whoUs">FSTUC is the team of the Technical University of Crete in Chania. Founded in 2020, we have built a new car every season since, and this year our EV department is working on our first electric car.</p>
+      <a class="h-link reveal" style="--d:.4s" href="about.html" data-i18n="whoBtn">Our story</a>
+    </div>
+    <div class="h-photo reveal from-right" style="background-image:url(img/home-sunset.jpg)" role="img" aria-label="Team members around the car at sunset"></div>
+  </section>
+
+  <!-- 3. Numbers -->
+  <section class="h-split flip">
+    <div class="h-photo reveal" style="background-image:url(img/home-fs.jpg)" role="img" aria-label="FSTUC logo on the carbon bodywork"></div>
+    <div class="h-text">
+      <p class="h-eyebrow reveal" data-i18n="numEyebrow">FSTUC Racing Team</p>
+      <h2 class="h-title reveal" style="--d:.1s" data-i18n="numTitle">In numbers</h2>
+      <div class="h-nums">
+        <div class="reveal" style="--d:.15s"><b data-count="2020">2020</b><span data-i18n="n1">Founded</span></div>
+        <div class="reveal" style="--d:.25s"><b data-count="4">4</b><span data-i18n="n2">Cars built</span></div>
+        <div class="reveal" style="--d:.35s"><b data-count="60" data-suffix="+">60+</b><span data-i18n="n3">Sponsors</span></div>
+        <div class="reveal" style="--d:.45s"><b data-count="50" data-suffix="+">50+</b><span data-i18n="n4">Team members</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Latest car -->
+  <section class="h-car">
+    <div class="wrap">
+      <div class="h-car-head">
+        <div>
+          <p class="h-eyebrow reveal" data-i18n="carEyebrow">Our latest car</p>
+          <h2 class="h-title reveal" style="--d:.1s">2025</h2>
+        </div>
+        <a class="h-link reveal" style="--d:.2s" href="cars.html" data-i18n="carBtn">All our cars</a>
+      </div>
+      <img class="h-car-img reveal" src="img/car-2025.png" alt="The FSTUC 2025 car" loading="lazy">
+      <dl class="h-specs">
+        <div class="reveal" style="--d:.1s"><dt data-i18n="sAcc">0–100 km/h</dt><dd>5.9<small>s</small></dd></div>
+        <div class="reveal" style="--d:.2s"><dt data-i18n="sHp">Power</dt><dd>67<small>hp</small></dd></div>
+        <div class="reveal" style="--d:.3s"><dt data-i18n="sTop">Top speed</dt><dd>125<small>km/h</small></dd></div>
+        <div class="reveal" style="--d:.4s"><dt data-i18n="sW">Weight</dt><dd>265<small>kg</small></dd></div>
+      </dl>
+      <p class="h-next reveal" data-i18n="carNext">Next up: Selene, our 2026 car, is in the making.</p>
+    </div>
+  </section>
+
+  <!-- 5. Best result -->
+  <section class="h-result" style="background-image:url(img/home-driver.jpg)">
+    <div class="wrap">
+      <div class="h-result-box">
+        <p class="h-eyebrow reveal" data-i18n="resEyebrow">Formula Student Greece 2025</p>
+        <p class="h-p3 reveal" style="--d:.1s">P3</p>
+        <p class="h-res-text reveal" style="--d:.2s" data-i18n="resText">Our best result so far: third overall, with two event wins.</p>
+        <ul class="h-awards">
+          <li class="reveal" style="--d:.3s"><b>1<sup data-i18n="o1">st</sup></b><span data-i18n="aBp">Business Plan</span></li>
+          <li class="reveal" style="--d:.4s"><b>1<sup data-i18n="o1b">st</sup></b><span data-i18n="aCm">Cost &amp; Manufacturing</span></li>
+          <li class="reveal" style="--d:.5s"><b>2<sup data-i18n="o2">nd</sup></b><span data-i18n="aEd">Engineering Design</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Departments -->
+  <section class="h-teams">
+    <div class="wrap">
+      <div class="h-teams-head">
+        <div>
+          <p class="h-eyebrow reveal" data-i18n="teamsEyebrow">Sub teams</p>
+          <h2 class="h-title reveal" style="--d:.1s" data-i18n="teamsTitle">Three departments, one car</h2>
+        </div>
+        <a class="h-link reveal" style="--d:.2s" href="subteams.html" data-i18n="teamsBtn">Meet the sub teams</a>
+      </div>
+      <div class="h-cards">
+        <a class="h-card reveal" style="--d:.1s" href="subteams.html">
+          <span class="h-card-no">01</span>
+          <h3 data-i18n="dMech">Mechanical</h3>
+          <p data-i18n="dMechText">Designs and builds everything that makes the car go, turn and stop.</p>
+          <small>Powertrain · Aerodynamics · Vehicle Dynamics · Chassis</small>
+        </a>
+        <a class="h-card reveal" style="--d:.2s" href="subteams.html">
+          <span class="h-card-no">02</span>
+          <h3 data-i18n="dElec">Electrical</h3>
+          <p data-i18n="dElecText">Wiring, electronics, software and our first electric powertrain.</p>
+          <small>EV · Software · Low Voltage</small>
+        </a>
+        <a class="h-card reveal" style="--d:.3s" href="subteams.html">
+          <span class="h-card-no">03</span>
+          <h3 data-i18n="dMark">Marketing</h3>
+          <p data-i18n="dMarkText">Our image, our sponsors and the business side of the project.</p>
+          <small>Social Media · Design · Photo &amp; Video · PR · Sponsorships · Business Plan · Cost</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Sponsors: the names come from js/sponsors-data.js -->
+  <section class="h-sponsors">
+    <div class="wrap h-sp-head">
+      <div>
+        <p class="h-eyebrow reveal" data-i18n="spEyebrow">Trusted partnerships</p>
+        <h2 class="h-title reveal" style="--d:.1s" data-i18n="spTitle">Powered by our sponsors</h2>
+      </div>
+      <a class="h-link reveal" style="--d:.2s" href="sponsors.html" data-i18n="spBtn">All sponsors</a>
+    </div>
+    <div class="h-marquee reveal" style="--d:.2s" id="spMarquee" aria-label="Our sponsors"></div>
+  </section>
+
+  <!-- 8. Join -->
+  <section class="h-join">
+    <div class="wrap reveal">
+      <h2 data-i18n="joinTitle">Want to be part of the story?</h2>
+      <p data-i18n="joinText">Whether you want to build the car with us or support the team, there is a place for you at FSTUC.</p>
+      <div class="h-join-btns">
+        <a class="h-btn" href="members.html" data-i18n="joinTeam">Join the team</a>
+        <a class="h-btn ghost" href="sponsors.html" data-i18n="joinSponsor">Become a sponsor</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="f-brand"><img src="img/logo.png" alt=""><span class="brand-name">FSTUC</span>
+      <p data-i18n="fAbout">Formula Student team of the Technical University of Crete.</p></div>
+    <div><h4 data-i18n="fContact">Contact</h4>
+      <p>fs@tuc.gr<br>fstuc-marketing@tuc.gr</p>
+      <p data-i18n="fAddress">Technical University of Crete, Kounoupidiana, 731 00 Chania, Greece</p></div>
+    <div><h4 data-i18n="fFollow">Follow us</h4>
+      <p><a href="https://www.instagram.com/fs_tuc">Instagram</a><br><a href="https://www.tiktok.com/@fs_tuc">TikTok</a><br><a href="https://www.youtube.com/@fstuc2666">YouTube</a><br><a href="https://gr.linkedin.com/company/fs-tuc">LinkedIn</a></p></div>
+  </div>
+  <p class="copy">© FSTUC Racing Team</p>
+</footer>
+
+<script src="js/sponsors-data.js"></script>
+<script src="js/home.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* Racing Cars page only */
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---------- line-up (top of the page) ---------- */
+.lineup{position:relative;overflow:hidden;color:#fff;
+  display:flex;flex-direction:column;justify-content:center;padding:clamp(64px,8vw,110px) 0 124px;
+  background:linear-gradient(180deg,#111 0%,#0d0708 55%,#120708 100%)}
+.lu-glow{position:absolute;left:50%;bottom:8%;width:min(1200px,110vw);height:60%;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(closest-side,#d8111b40,#d8111b0f 60%,transparent)}
+.lu-floor{position:absolute;left:0;right:0;bottom:0;height:38%;pointer-events:none;
+  background:repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 120px)}
+.lineup .wrap{width:100%}
+.lu-wide{max-width:1640px}
+.lu-head{position:relative;margin-bottom:clamp(28px,5vh,56px)}
+/* big red title that fades into the background, lined up on the left with the cars */
+.lu-head{max-width:1640px}
+.lu-title{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:clamp(44px,7.4vw,124px);line-height:.98;margin:0;letter-spacing:.01em}
+.lu-title span{display:block;width:fit-content;white-space:nowrap;color:transparent;
+  background:linear-gradient(180deg,#e0121ce6 0%,#d8111b8c 50%,#d8111b1a 100%);-webkit-background-clip:text;background-clip:text}
+.lu-title span+span{background:linear-gradient(180deg,#d8111b66 0%,#d8111b26 55%,#d8111b08 100%);-webkit-background-clip:text;background-clip:text}
+.lu-sub{color:#a9a9af;font-size:clamp(16px,1.3vw,18px);margin:0;max-width:46ch}
+.lu-facts{list-style:none;margin:24px 0 0;padding:20px 0 0;border-top:1px solid #ffffff1f;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lu-facts b{display:block;font-family:Orbitron,"Arial Black",sans-serif;font-size:clamp(20px,2vw,28px);color:#fff;white-space:nowrap}
+.lu-facts span{display:block;font-size:13px;color:#8d8d93;margin-top:4px;line-height:1.35}
+
+.lu-row{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(8px,1.4vw,24px);align-items:end}
+.lu-row:before{content:"";position:absolute;left:-100vw;right:-100vw;bottom:66px;height:1px;background:#ffffff1f}
+.lu-car{position:relative;background:none;border:0;padding:0;color:#fff;cursor:pointer;text-align:left;
+  display:flex;flex-direction:column;align-items:stretch;transition:opacity .35s,transform .35s cubic-bezier(.2,.8,.2,1)}
+.lu-pic{position:relative;height:clamp(130px,19vw,300px);display:flex;align-items:flex-end;justify-content:center}
+.lu-pic img{max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 18px 16px #000000cc)}
+.lu-pic svg{display:none;width:100%;fill:none;stroke:#ffffff40;stroke-width:4;stroke-linejoin:round;stroke-linecap:round}
+.lu-car.missing img{display:none}.lu-car.missing svg{display:block}
+.lu-pic:after{content:"";position:absolute;left:10%;right:10%;bottom:-6px;height:14px;border-radius:50%;
+  background:radial-gradient(closest-side,#000000d9,transparent)}
+.lu-label{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-top:28px;padding-top:12px;border-top:2px solid transparent;transition:border-color .3s}
+.lu-label i{flex-basis:100%;font-style:normal;font-size:13px;color:#77777d;white-space:nowrap}
+.lu-label b{font-family:Orbitron,"Arial Black",sans-serif;font-size:clamp(18px,1.6vw,24px)}
+.lu-label span{font-size:14px;color:#a9a9af}
+.lu-car:hover .lu-label i{color:#c9c9ce}
+.lu-row:hover .lu-car{opacity:.4}
+.lu-row .lu-car:hover,.lu-car:focus-visible{opacity:1;transform:translateY(-8px)}
+.lu-car:hover .lu-label{border-color:var(--red)}
+.lu-car:hover .lu-label b{color:#ff3b44}
+
+/* drive-in: each car arrives from the right and brakes into its spot */
+.js .lu-car{opacity:0;transform:translateX(70vw)}
+.lineup.go .lu-car{animation:driveIn 1.15s cubic-bezier(.12,.75,.25,1.04) var(--delay) both}
+.lineup.go .lu-row:hover .lu-car{opacity:.4}
+.lineup.go .lu-row .lu-car:hover{opacity:1;transform:translateY(-8px)}
+@keyframes driveIn{0%{opacity:0;transform:translateX(70vw)}15%{opacity:1}100%{opacity:1;transform:none}}
+.lu-car:before{content:"";position:absolute;left:40%;right:-60%;bottom:60px;height:2px;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,#ff3b44,transparent)}
+.lineup.go .lu-car:before{animation:trail 1.15s ease-out var(--delay) both}
+@keyframes trail{0%{opacity:0}20%{opacity:1}100%{opacity:0;transform:scaleX(.2);transform-origin:left}}
+.lineup.go .lu-car.done{animation:none;opacity:1;transform:none}
+.lineup.go .lu-row:hover .lu-car.done{opacity:.4}
+.lineup.go .lu-row .lu-car.done:hover{opacity:1;transform:translateY(-8px)}
+
+.lu-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:#a9a9af;text-decoration:none;font-size:14px;font-weight:500}
+.lu-cue svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.8s ease-in-out infinite}
+.lu-cue:hover{color:#fff}
+@keyframes bob{50%{transform:translateY(5px)}}
+@media (max-width:900px){
+  .lu-head{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .lu-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .lu-facts b{font-size:18px}
+  .lu-row{grid-auto-flow:row;grid-template-columns:1fr 1fr;row-gap:32px}
+  .lu-row:before{display:none}
+  .lu-label{margin-top:16px}
+  .lu-pic{height:110px}
+}
+
+/* ---------- the people behind the cars ---------- */
+.crew{position:relative;min-height:clamp(520px,88vh,960px);display:flex;align-items:flex-end;background:#111 center 30%/cover no-repeat;color:#fff}
+.crew:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#06060700 30%,#060607e6 100%)}
+.crew-text{position:relative;width:100%;padding-bottom:clamp(32px,5vw,56px)}
+.crew h2{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(24px,3.4vw,44px);line-height:1.1;margin:0 0 10px}
+.crew p{color:#d6d6da;font-size:17px;margin:0 0 18px}
+.crew-link{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;background:#fff;color:#111;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.crew-link:hover{background:var(--red);color:#fff}
+
+/* ---------- showroom ---------- */
+.showroom{scroll-margin-top:var(--bar-h);position:relative;overflow:hidden;color:#fff;padding:clamp(56px,7vw,96px) 0 40px;
+  min-height:calc(100vh - var(--bar-h));min-height:calc(100svh - var(--bar-h));display:flex;flex-direction:column;justify-content:center;
+  background:radial-gradient(120% 90% at 65% 40%,#2a0b0d 0%,#120708 38%,#060607 70%)}
+.glow{position:absolute;left:55%;top:42%;width:min(900px,90vw);aspect-ratio:2/1;transform:translate(-50%,-50%);
+  background:radial-gradient(closest-side,#d8111b59,#d8111b14 55%,transparent);filter:blur(10px);pointer-events:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:42%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,#0000 10%,#ffffff08 11%,transparent 60%),
+             repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 120px)}
+.ghost-year{position:absolute;right:var(--side);top:50%;transform:translateY(-62%);pointer-events:none;
+  font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(110px,17vw,280px);line-height:1;letter-spacing:-.02em;
+  color:transparent;-webkit-text-stroke:2px #ffffff14;transition:opacity .4s}
+.ghost-year.swap{opacity:0}
+
+.showroom .wrap{width:100%}
+.stage{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:clamp(24px,4vw,56px);min-height:520px}
+
+/* left: name + specs */
+.car-title{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-style:italic;font-size:clamp(40px,5.4vw,76px);line-height:1;margin:0;letter-spacing:.01em}
+.car-title .fs{color:var(--red)}
+.car-title .yr{display:block;color:transparent;-webkit-text-stroke:1.5px #ffffffb3;margin-top:6px}
+.car-name{font-family:Orbitron,"Arial Black",sans-serif;font-weight:500;font-size:18px;letter-spacing:.2em;text-transform:uppercase;color:#ff5a61;margin:16px 0 0;min-height:1.2em}
+
+/* specs: plain figures with a label, like a printed spec sheet (no boxes) */
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 28px;margin:32px 0 0;padding-top:24px;border-top:1px solid #ffffff26;max-width:520px}
+.spec dt{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9b9ba1;margin-bottom:8px}
+.spec dd{margin:0;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+.spec b{font-family:Orbitron,"Arial Black",sans-serif;font-size:clamp(26px,2.3vw,34px);font-weight:700;letter-spacing:.01em}
+.spec small{font-size:14px;color:#9b9ba1}
+.spec:nth-child(6){grid-column:1/-1;padding-top:20px;border-top:1px solid #ffffff1a}
+.spec dd.txt{font-weight:600;font-size:16px;line-height:1.4;white-space:normal}
+/* change vs the previous car: quiet grey, no traffic-light colours */
+.delta{display:block;margin-top:6px;font-size:12px;font-weight:500;min-height:1.2em;color:#77777d;white-space:nowrap}
+.soon{margin:28px 0 0;padding:16px 18px;border:1px dashed #ffffff33;border-radius:12px;color:#c9c9ce}
+
+/* right: the car */
+.car-visual{position:relative;aspect-ratio:16/9;display:grid;place-items:center}
+.car-visual img{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px #000000b3)}
+.car-shadow{position:absolute;z-index:1;left:12%;right:12%;bottom:8%;height:14%;border-radius:50%;
+  background:radial-gradient(closest-side,#000000e6,transparent);filter:blur(6px)}
+.car-ghost{display:none;position:absolute;z-index:2;width:90%;fill:none;stroke:#ffffff33;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.car-visual.missing img{display:none}
+.car-visual.missing .car-ghost{display:block}
+
+/* speed lines that streak past when the car changes */
+.speedlines{position:absolute;inset:20% -10% 30%;z-index:1;pointer-events:none}
+.speedlines i{position:absolute;right:0;height:2px;width:40%;border-radius:2px;opacity:0;
+  background:linear-gradient(90deg,transparent,#ff3b44)}
+.speedlines i:nth-child(1){top:10%}.speedlines i:nth-child(2){top:35%;width:55%}
+.speedlines i:nth-child(3){top:60%;width:30%}.speedlines i:nth-child(4){top:85%;width:45%}
+.car-visual.enter .speedlines i{animation:streak .7s cubic-bezier(.2,.7,.2,1) both}
+.car-visual.enter .speedlines i:nth-child(2){animation-delay:.05s}
+.car-visual.enter .speedlines i:nth-child(3){animation-delay:.1s}
+.car-visual.enter .speedlines i:nth-child(4){animation-delay:.15s}
+@keyframes streak{0%{opacity:0;transform:translateX(30%)}30%{opacity:1}100%{opacity:0;transform:translateX(-160%)}}
+
+.car-visual.enter img,.car-visual.enter .car-ghost{animation:carIn .9s cubic-bezier(.16,.84,.24,1) both}
+.car-visual.enter .car-shadow{animation:shadowIn .9s cubic-bezier(.16,.84,.24,1) both}
+@keyframes carIn{0%{opacity:0;transform:translateX(18%);filter:blur(8px) drop-shadow(0 30px 30px #000000b3)}
+  100%{opacity:1;transform:none;filter:blur(0) drop-shadow(0 30px 30px #000000b3)}}
+@keyframes shadowIn{0%{opacity:0;transform:translateX(18%) scaleX(.6)}100%{opacity:1;transform:none}}
+.car-info.enter .car-title,.car-info.enter .car-name{animation:textIn .7s cubic-bezier(.2,.8,.2,1) both}
+.car-info.enter .car-name{animation-delay:.08s}
+@keyframes textIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---------- picker with autoplay progress ---------- */
+.picker{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(24px,4vw,48px)}
+.pk-list{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.pk{position:relative;background:none;border:0;border-top:2px solid #ffffff26;color:#8d8d93;cursor:pointer;text-align:left;
+  padding:14px 4px 6px;font:600 14px Montserrat,sans-serif;min-height:48px;transition:color .25s}
+.pk b{display:block;font-family:Orbitron,"Arial Black",sans-serif;font-size:20px;color:inherit}
+.pk:hover{color:#fff}
+.pk[aria-current=true]{color:#fff}
+.pk .bar{position:absolute;left:0;top:-2px;height:2px;width:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.pk[aria-current=true] .bar{animation:fill var(--dur,7s) linear forwards}
+.showroom:hover .pk .bar{animation-play-state:paused}
+@keyframes fill{to{transform:scaleX(1)}}
+.pk-arrow{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid #ffffff4d;background:none;color:#fff;cursor:pointer;padding:11px;transition:background .2s,border-color .2s}
+.pk-arrow:hover{background:var(--red);border-color:var(--red)}
+.pk-arrow svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:1150px){
+  .stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;min-height:0}
+  .car-visual{order:-1;margin:0 -4vw}
+  .ghost-year{top:22%;right:50%;transform:translate(50%,-50%)}
+}
+@media (max-width:600px){
+  .specs{grid-template-columns:1fr 1fr;gap:22px 18px}
+  .pk-arrow{display:none}
+  .pk{font-size:12px}.pk b{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .lu-car,.lineup.go .lu-car{opacity:1;transform:none;animation:none}
+  .lu-car:before,.lu-cue svg{animation:none}
+  .car-visual.enter img,.car-visual.enter .car-ghost,.car-visual.enter .car-shadow,.car-visual.enter .speedlines i,
+  .car-info.enter .car-title,.car-info.enter .car-name{animation:none}
+  .pk .bar{display:none}
+}

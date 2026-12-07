@@ -1,0 +1,79 @@
+/* Members page only: a clean roster look.
+   Colours of the roster: dark now. For the white version, swap in the values in the comments. */
+.mb{--bg:#0b0b0b;   /* white: #fff */
+    --text:#fff;    /* white: #111 */
+    --name:#d6d6d6; /* white: #333 */
+    --muted:#8a8a8a;/* white: #888 */
+    --line:#262626} /* white: #e2e2e2 */
+
+/* ===== THE TEAM ===== */
+.mb{padding:clamp(64px,8vw,110px) 0;color:var(--text);
+  /* depth: soft red glows that barely show, and a warm fade into the red band below */
+  background:
+    radial-gradient(45% 600px at 88% 0%,#d8111b26,transparent 70%),
+    radial-gradient(40% 700px at 0% 55%,#d8111b14,transparent 70%),
+    linear-gradient(180deg,transparent 70%,#2a0608 100%),
+    var(--bg)}
+.mb-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.s-eyebrow{margin:0 0 8px;color:var(--red);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.s-title{margin:0;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;
+  font-size:clamp(24px,2.8vw,36px);line-height:1.2;letter-spacing:.02em}
+.mb-count{margin:8px 0 0;color:var(--muted);font-size:16px}
+
+/* season tabs: plain text, underlined like the menu */
+.mb-seasons{display:flex;flex-wrap:wrap;gap:4px 22px}
+.mb-seasons button{position:relative;min-height:40px;padding:0;border:0;background:none;color:var(--muted);
+  font:500 16px Montserrat,system-ui,sans-serif;cursor:pointer;font-variant-numeric:tabular-nums;transition:color .2s}
+.mb-seasons button:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.mb-seasons button:hover{color:var(--text)}
+.mb-seasons button[aria-selected=true]{color:var(--text);font-weight:700}
+.mb-seasons button[aria-selected=true]:after{transform:scaleX(1)}
+
+/* leadership: names with their role above, no boxes */
+.mb-lead{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:30px 24px;margin-top:40px}
+.mb-person>span{display:block;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.mb-person b{display:block;margin-top:8px;font-size:clamp(19px,1.6vw,22px);font-weight:700;line-height:1.3}
+
+/* departments and sub-teams */
+.mb-dept{display:grid;grid-template-columns:230px 1fr;gap:24px 40px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.mb-dept h3{margin:0;font-size:clamp(22px,2vw,28px);font-weight:700;letter-spacing:.01em}
+.mb-dept h3:after{content:"";display:block;width:32px;height:3px;background:var(--red);margin-top:12px}
+.mb-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:36px 28px}
+.mb-group h4{margin:0 0 12px;color:var(--muted);font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.mb-group ul{list-style:none;margin:0;padding:0}
+.mb-group li{padding:5px 0;color:var(--name);font-size:17px;line-height:1.45}
+.mb-group li.is-lead{font-weight:700;color:var(--text)}
+.mb-group li small{display:block;color:var(--muted);font-size:13px;font-weight:500}
+#mbBody{animation:mbIn .5s ease both}
+@keyframes mbIn{from{opacity:0}to{opacity:1}}
+
+/* ===== JOIN ===== */
+.mb-join{background:var(--red);color:#fff;padding:clamp(56px,7vw,96px) 0}
+.mb-join h2{margin:0 0 12px;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,40px);line-height:1.2}
+.mb-join p{margin:0 0 28px;color:#ffe3e4;font-size:17px;max-width:56ch}
+.mb-btns{display:flex;flex-wrap:wrap;gap:14px}
+.mb-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border-radius:999px;background:#fff;color:#111;font-weight:700;text-decoration:none;
+  border:2px solid #fff;transition:background .25s,color .25s,border-color .25s}
+.mb-btn:hover{background:#111;border-color:#111;color:#fff}
+.mb-btn.ghost{background:none;color:#fff}
+.mb-btn.ghost:hover{background:#fff;color:#111;border-color:#fff}
+
+/* ===== TABLETS / PHONES ===== */
+@media (max-width:900px){
+  .mb-dept{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .mb-seasons{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(var(--side) * -1);padding:0 var(--side);scrollbar-width:none}
+  .mb-seasons::-webkit-scrollbar{display:none}
+  .mb-seasons button{flex:none}
+  .mb-lead{grid-template-columns:1fr 1fr;gap:22px 18px}
+  .mb-person b{font-size:18px}
+  .mb-groups{grid-template-columns:1fr 1fr;gap:28px 18px}
+  .mb-group li{font-size:16px}
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion:reduce){
+  #mbBody{animation:none}
+  .mb-seasons button:after,.mb-btn{transition:none}
+}
