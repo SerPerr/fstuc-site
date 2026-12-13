@@ -24,7 +24,7 @@ const SPONSORS = {
   ],
   Silver: [
     { name: "Hellas Service", logo: "img/sponsors/Hellas_Service.png", url: "" },
-    { name: "Motor Oil", logo: "img/sponsors/Motor_Oil.png", url: "" },
+    { name: "Motor Oil", logo: "img/sponsors/Motor_οil.png", url: "" },
     { name: "Digenakis", logo: "img/sponsors/Digenakis.png", url: "" },
     { name: "Port Fund", logo: "img/sponsors/Port_Fund.png", url: "" },
     { name: "Vector Racing Components", logo: "img/sponsors/Vector_Racing_Components.png", url: "" },
