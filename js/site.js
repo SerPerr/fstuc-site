@@ -78,3 +78,37 @@
   window.addEventListener("resize", onScroll);
   check();
 }
+
+/* Warm-up: as soon as the page itself has loaded, quietly download in the background
+   first the big photos of the whole site, then the sponsor logos,
+   so every section and every other page opens with its pictures ready.
+   Two files at a time, one after the other, so the video and the page are never held up.
+   Skipped when the visitor has "data saver" on or a very slow connection. */
+{
+  const PHOTOS = [
+    "img/home-sunset.jpg", "img/home-fs.jpg", "img/car-2026.png", "img/home-driver.jpg",
+    "img/about-hero.jpg", "img/about-team.jpg",
+    "img/cars-banner.jpg", "img/car-2023.png", "img/car-2024.png", "img/car-2025.png", "img/cars-hero.jpg",
+    "img/sponsors-hero.jpg", "img/sponsors-banners.jpg",
+    "img/subteams-hero.jpg", "img/subteams-join.jpg", "img/members-hero.jpg"
+  ];
+  const net = navigator.connection;
+  if (!(net && (net.saveData || /2g/.test(net.effectiveType || "")))) {
+    const start = () => {
+      // photos first, then the sponsor logos (only on pages that have the sponsors list)
+      const logos = typeof SPONSORS !== "undefined"
+        ? Object.values(SPONSORS).flat().map(s => s.logo).filter(Boolean) : [];
+      const queue = [...PHOTOS, ...logos];
+      const next = () => {
+        const src = queue.shift();
+        if (!src) return;
+        const img = new Image();
+        img.onload = img.onerror = next;   // when one is done, start the next
+        img.src = src;
+      };
+      next(); next();                      // two downloads running side by side
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start);
+  }
+}
