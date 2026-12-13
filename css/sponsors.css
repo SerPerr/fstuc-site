@@ -67,6 +67,20 @@ body.dark .topbar,body.dark .menu{color:var(--ink)}
 .sp-join{background:var(--red);padding:clamp(48px,6vw,80px) 0}
 .sp-join h2{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(24px,3vw,38px);margin:0 0 10px}
 .sp-join p{margin:0 0 24px;color:#ffe3e4;font-size:17px;max-width:60ch}
+/* text on the left on red; the photo of the sponsor banners fills the right half, edge to edge, melting into the red */
+.sp-join{position:relative;overflow:hidden}
+.sp-join-in>div{position:relative;z-index:1;max-width:min(560px,52%)}
+.sp-join-photo{position:absolute;top:0;right:0;width:50%;height:100%;object-fit:cover;object-position:center 45%}
+.sp-join:after{content:"";position:absolute;top:0;bottom:0;right:0;width:50%;pointer-events:none;
+  background:linear-gradient(90deg,var(--red) 0%,#d8111bb3 18%,#d8111b26 55%,transparent 100%)}
+.js .sp-join-photo.reveal{transform:none;transition:opacity 1.2s ease}
+@media (max-width:760px){
+  .sp-join{padding-top:0}
+  .sp-join-in{display:flex;flex-direction:column-reverse}
+  .sp-join-in>div{max-width:none}
+  .sp-join-photo{position:relative;width:calc(100% + 2 * var(--side));height:240px;margin:0 calc(var(--side) * -1) 28px}
+  .sp-join:after{display:none}
+}
 .sp-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 28px;background:#fff;color:#111;font-weight:700;text-decoration:none;
   clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);transition:background .2s,color .2s}
 .sp-btn:hover{background:#111;color:#fff}

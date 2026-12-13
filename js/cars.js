@@ -8,7 +8,7 @@ const CARS = [
   { year: 2023, name: "",       img: "img/car-2023.png", acc: 6.5,  top: 120,  weight: 290,  hp: 62,   tq: 58 },
   { year: 2024, name: "",       img: "img/car-2024.png", acc: 6.5,  top: 120,  weight: 265,  hp: 62,   tq: 58 },
   { year: 2025, name: "",       img: "img/car-2025.png", acc: 5.9,  top: 125,  weight: 265,  hp: 67,   tq: 69 },
-  { year: 2026, name: "Selene", img: "img/car-2026.png", acc: null, top: null, weight: null, hp: null, tq: null }
+  { year: 2026, name: "Selene", img: "img/car-2026.png", acc: 5.3,  top: 140,  weight: 255,  hp: 76,   tq: 72 }
 ];
 
 /* Seconds each car stays on screen before the next one */

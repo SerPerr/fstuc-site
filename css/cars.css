@@ -187,3 +187,6 @@ html{scroll-behavior:smooth}
   .car-info.enter .car-title,.car-info.enter .car-name{animation:none}
   .pk .bar{display:none}
 }
+
+/* Selene: the photo is a front 3/4 view, so it is drawn a bit smaller to sit in line with the side views */
+.lu-pic img[src*="car-2026"]{max-height:74%}

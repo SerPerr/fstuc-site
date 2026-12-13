@@ -45,7 +45,7 @@ main{background:#0b0b0b;color:#fff}
 .h-car{padding:clamp(64px,8vw,110px) 0;background:radial-gradient(60% 55% at 50% 58%,#d8111b2e,#0000 70%),#0b0b0b;overflow:hidden}
 .h-car-head,.h-teams-head,.h-sp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .h-car .h-title{font-size:clamp(40px,6vw,84px);max-width:none}
-.h-car-img{display:block;width:min(100%,1050px);margin:clamp(8px,2vw,24px) auto 0;filter:drop-shadow(0 30px 30px #000c)}
+.h-car-img{display:block;width:auto;max-width:min(100%,1050px);max-height:clamp(240px,36vw,540px);margin:clamp(8px,2vw,24px) auto 0;filter:drop-shadow(0 30px 30px #000c)}
 .js .h-car-img.reveal{transform:translateX(-8vw);transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .js .h-car-img.reveal.in{transform:none}
 .h-specs{display:grid;grid-template-columns:repeat(4,1fr);margin:clamp(24px,4vw,48px) 0 0;border-top:1px solid #2c2c2c}
@@ -98,7 +98,8 @@ main{background:#0b0b0b;color:#fff}
 .h-track li{display:flex;align-items:center;height:136px;padding:0 40px;white-space:nowrap;
   font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#bdbdbd}
 .h-track li:after{content:"";width:6px;height:6px;background:var(--red);margin-left:80px;transform:rotate(45deg)}
-.h-track li img{height:64px;width:auto;max-width:200px;object-fit:contain}
+.h-track li img{box-sizing:border-box;width:190px;height:100px;padding:14px 22px;background:#fff;object-fit:contain;display:block}
+.h-track li:nth-child(even) img{background:#f1f1f1}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ===== 8. JOIN ===== */
@@ -130,6 +131,7 @@ main{background:#0b0b0b;color:#fff}
   .h-nums{gap:28px 20px}
   .h-track li{height:100px;padding:0 26px;font-size:17px}
   .h-track li:after{margin-left:52px}
+  .h-track li img{width:140px;height:76px;padding:10px 16px}
 }
 
 /* ===== REDUCED MOTION ===== */

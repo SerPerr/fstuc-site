@@ -3,6 +3,7 @@ html{scroll-behavior:smooth}
 main{background:#0b0b0b;color:#fff}
 
 /*.p-hero{background-blend-mode:luminosity}  /* black & white photo */
+.p-hero{background-position:center 95%}  /* show the lower part of the photo, where the car is */
 
 /* ===== SHARED BITS OF THIS PAGE ===== */
 .s-eyebrow{margin:0 0 10px;color:var(--red);font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
