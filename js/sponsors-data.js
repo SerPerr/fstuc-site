@@ -30,7 +30,6 @@ const SPONSORS = {
     { name: "Fotinakis", logo: "img/sponsors/Fotinakis.png", url: "" },
     { name: "Region of Crete", logo: "img/sponsors/Region_of_Crete.png", url: "" },
     { name: "Kardamakis", logo: "img/sponsors/Kardamakis.png", url: "" },
-    { name: "Municipality of Chania", logo: "img/sponsors/Municipality_of_Chania.png", url: "", big: true },
     { name: "Digenakis", logo: "img/sponsors/Digenakis.png", url: "" },
     { name: "Port Fund", logo: "img/sponsors/Port_Fund.png", url: "" },
     { name: "Vector Racing Components", logo: "img/sponsors/Vector_Racing_Components.png", url: "" },
@@ -38,7 +37,8 @@ const SPONSORS = {
     { name: "Kopidakis", logo: "img/sponsors/Kopidakis.png", url: "" },
     { name: "ANEK Lines", logo: "img/sponsors/ANEK_Lines.png", url: "" },
     { name: "SuperFast Ferries", logo: "img/sponsors/SuperFast_Ferries.png", url: "" },
-    { name: "PnG Markantonakis", logo: "img/sponsors/PnG_Markantonakis.png", url: "" }
+    { name: "PnG Markantonakis", logo: "img/sponsors/PnG_Markantonakis.png", url: "" },
+    { name: "Municipality of Chania", logo: "img/sponsors/Municipality_of_Chania.png", url: "", big: true }
 
   ],
   Bronze: [
