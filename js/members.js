@@ -10,8 +10,8 @@ window.PAGE_TEXT = {
     d_mech: "Mechanical", d_elec: "Electrical", d_mkt: "Marketing",
     rCoord: "Coordinator",
     joinTitle: "Want your name here next season?",
-    joinText: "We welcome students from every school of the Technical University of Crete. Send us a few words about yourself and the sub-team you are interested in.",
-    joinBtn: "Email us", joinSub: "See the sub-teams"
+    joinText: "We look for new members in two recruitment periods every year: September–October and February–March. Follow us on Instagram to be the first to know when applications open.",
+    joinBtn: "Follow us on Instagram", joinSub: "See the sub-teams"
   },
   el: {
     mbIntro: "Μας ενώνει το πάθος για την καινοτομία και δουλεύουμε μαζί για να σχεδιάζουμε, να κατασκευάζουμε και να βελτιωνόμαστε. Κάθε μέλος φέρνει τις δικές του δεξιότητες, από τη μηχανική μέχρι το marketing, και όλοι μαζί είμαστε μία δεμένη ομάδα.",
@@ -21,8 +21,8 @@ window.PAGE_TEXT = {
     d_mech: "Μηχανολογικό", d_elec: "Ηλεκτρολογικό", d_mkt: "Marketing",
     rCoord: "Coordinator",
     joinTitle: "Θέλεις το όνομά σου εδώ την επόμενη σεζόν;",
-    joinText: "Καλωσορίζουμε φοιτητές από όλες τις σχολές του Πολυτεχνείου Κρήτης. Στείλε μας λίγα λόγια για σένα και την υποομάδα που σε ενδιαφέρει.",
-    joinBtn: "Στείλε μας email", joinSub: "Δες τις υποομάδες"
+    joinText: "Ψάχνουμε νέα μέλη σε δύο περιόδους recruitment κάθε χρόνο: Σεπτέμβριο–Οκτώβριο και Φεβρουάριο–Μάρτιο. Ακολούθησέ μας στο Instagram για να μάθεις πρώτος πότε ανοίγουν οι αιτήσεις.",
+    joinBtn: "Ακολούθησέ μας στο Instagram", joinSub: "Δες τις υποομάδες"
   }
 };
 

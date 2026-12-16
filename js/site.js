@@ -38,6 +38,10 @@
   setLang(saved);
   document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
+  // Current year in the footer
+  const yr = document.getElementById("year");
+  if (yr) yr.textContent = new Date().getFullYear();
+
   // Mobile menu
   const burger = document.getElementById("burger"), menu = document.getElementById("menu");
   if (burger && menu) {
