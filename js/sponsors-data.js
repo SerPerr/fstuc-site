@@ -4,6 +4,7 @@
      name: shown if there is no logo (and used as the logo's description)
      logo: e.g. "img/sponsors/siemens.png"  (leave "" until you have it)
      url:  their website (optional, leave "" if none)
+     big:  true to show the logo larger (optional)
    Tiers are shown in this order; rename or remove a tier freely. */
 const SPONSORS = {
   Platinum: [
@@ -21,16 +22,20 @@ const SPONSORS = {
     { name: "Yamaha", logo: "img/sponsors/Yamaha.png", url: "" },
     { name: "BT Composites", logo: "img/sponsors/BT_Composites.png", url: "" },
     { name: "Sxetakis", logo: "img/sponsors/Sxetakis.png", url: "" },
+    { name: "Technical University of Crete", logo: "img/sponsors/Technical_University_of_Crete.png", url: "" },
   ],
   Silver: [
     { name: "Hellas Service", logo: "img/sponsors/Hellas_Service.png", url: "" },
     { name: "Motor Oil", logo: "img/sponsors/Motor_Oil.png", url: "" },
+    { name: "Fotinakis", logo: "", url: "" },
+    { name: "Region of Crete", logo: "img/sponsors/Region_of_Crete.png", url: "" },
+    { name: "Kardamakis", logo: "img/sponsors/Kardamakis.png", url: "" },
+    { name: "Municipality of Chania", logo: "", url: "", big: true },
     { name: "Digenakis", logo: "img/sponsors/Digenakis.png", url: "" },
     { name: "Port Fund", logo: "img/sponsors/Port_Fund.png", url: "" },
     { name: "Vector Racing Components", logo: "img/sponsors/Vector_Racing_Components.png", url: "" },
     { name: "Succit", logo: "img/sponsors/Succit.png", url: "" },
     { name: "Kopidakis", logo: "img/sponsors/Kopidakis.png", url: "" },
-    { name: "Technical University of Crete", logo: "img/sponsors/Technical_University_of_Crete.png", url: "" },
     { name: "ANEK Lines", logo: "img/sponsors/ANEK_Lines.png", url: "" },
     { name: "SuperFast Ferries", logo: "img/sponsors/SuperFast_Ferries.png", url: "" },
     { name: "PnG Markantonakis", logo: "img/sponsors/PnG_Markantonakis.png", url: "" }
@@ -77,16 +82,13 @@ const SPONSORS = {
     { name: "Produlink", logo: "img/sponsors/Produlink.png", url: "" },
     { name: "Fanopoioi", logo: "img/sponsors/Fanopoioi.png", url: "" },
     { name: "TS Converting", logo: "img/sponsors/TS_Converting.png", url: "" },
-    { name: "Petsetakis", logo: "img/sponsors/Petsetakis.png", url: "" },
     { name: "DkPitstop", logo: "img/sponsors/DkPitstop.png", url: "" },
     { name: "Gouzoulis", logo: "img/sponsors/Gouzoulis.png", url: "" },
     { name: "Kidon", logo: "img/sponsors/Kidon.png", url: "" },
     { name: "Tassoulis", logo: "img/sponsors/Tassoulis.png", url: "" },
     { name: "Motohub", logo: "img/sponsors/Motohub.png", url: "" },
     { name: "MegaDrive", logo: "img/sponsors/MegaDrive.png", url: "" },
-    { name: "RedBull", logo: "img/sponsors/RedBull.png", url: "" },
     { name: "Mihailakis", logo: "img/sponsors/Mihailakis.png", url: "" },
-    { name: "Region of Crete", logo: "img/sponsors/Region_of_Crete.png", url: "" },
     { name: "Nera Kritis", logo: "img/sponsors/Nera_Kritis.png", url: "" },
     { name: "Kouklinos", logo: "img/sponsors/Kouklinos.png", url: "" }
   ]

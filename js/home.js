@@ -58,7 +58,7 @@ window.PAGE_TEXT = {
   if (box && typeof SPONSORS !== "undefined") {
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const all = Object.values(SPONSORS).flat();
-    const item = s => `<li>${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : esc(s.name)}</li>`;
+    const item = s => `<li${s.big ? ' class="big"' : ""}>${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : esc(s.name)}</li>`;
     const list = all.map(item).join("");
     // The list is written twice so the strip can loop without a gap; the copy is hidden from screen readers
     box.innerHTML = `<div class="h-track" style="--n:${all.length}"><ul>${list}</ul><ul aria-hidden="true">${list}</ul></div>`;

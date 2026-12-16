@@ -41,7 +41,7 @@ window.PAGE_TEXT = {
     grid.innerHTML = SPONSORS[tiers[k]].map((s, j) => {
       const inner = s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : `<span>${esc(s.name)}</span>`;
       const tag = s.url ? `a href="${esc(s.url)}" target="_blank" rel="noopener"` : "div";
-      return `<${tag} class="sp-tile" style="--d:${(j * 0.04).toFixed(2)}s">${inner}</${tag.split(" ")[0]}>`;
+      return `<${tag} class="sp-tile${s.big ? " big" : ""}" style="--d:${(j * 0.04).toFixed(2)}s">${inner}</${tag.split(" ")[0]}>`;
     }).join("");
   };
 

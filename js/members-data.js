@@ -15,21 +15,21 @@ const SEASONS = [
     season: "2026-27", leader: "Serafeim Pergantas",
     depts: {
       mech: { head: "Petros Semitakis", groups: [
-        { name: "Design & Manufacturing", lead: "Nikolas Tselikas", members: ["Giorgos Xatzopoulos", "Adamantia Dimaka"] },
-        { name: "Aerodynamics", lead: "Iason Battos", members: ["Michael Antonakakis", "Michael Zigogiannis", "Dimitris Kafieris", "Katia Gioumertaki"] },
-        { name: "Vehicle Dynamics", lead: "Petros Semitakis", members: ["Stamatina Mpelogianni"] },
-        { name: "Composites", lead: "Gerasimos Kourkoumelis", members: ["Dimitris Poulakis", "Giorgos Karamaounas", "Tilemachos Siamandouras"] },
-        { name: "Powertrain", lead: "", members: ["Giannis Papadoulakis", "Andreas Papagiannakis", "Thodoris Thomas"] }
+        { name: "Design & Manufacturing", lead: "Nikolas Tselikas", members: ["Giorgos Xatzopoulos", "Ksenofon Pappas", "Michalis Papadakis"] },
+        { name: "Aerodynamics", lead: "Iason Battos", members: ["Michael Antonakakis", "Stratis Varzakakos", "Dimitris Kafieris", "Katia Gioumertaki", "Michaela Horafopoulou", "Aris Garinis"] },
+        { name: "Vehicle Dynamics", lead: "Petros Semitakis", members: ["Michalis Vasilakis", "Konstantinos Deligiannis", "Ramsis Rotas Gereis"] },
+        { name: "Composites", lead: "Tilemachos Siamandouras", members: ["Foivos Haros", "Katerina Mpoura"] },
+        { name: "Powertrain", lead: "Giannis Papadoulakis", members: ["Giorgos Fliskounakis", "Nikos Foustalierakis", "Dimitris Rigopoulos", "Giannis Katramados", "Stavroula Asimaki"] }
       ]},
-      elec: { head: "Antonios Sfiggas", groups: [
-        { name: "Software", lead: "Vasilis Karavanas", members: ["Charalampos Milonakis", "Aristeidis Pitsoulis"] },
-        { name: "Low Voltage", lead: "Antonios Sfiggas", members: ["Giorgos Kampourakis", "Nikitas Nikitas", "Athina Sampalou", "Elena Daousi"] },
-        { name: "High Voltage", lead: "Andreas Panagiotakis", members: ["Leonidas Stavropoulos", "Zoe Efthimiou", "Vasilis Polichronakis", "Serafeim Pergantas", "Christina Smargiannaki", "Giannis Violakis", "Nikos Giolekas", "Marios Kritikakis"] }
+      elec: { head: "Antonios Sfingas", groups: [
+        { name: "Low Voltage", lead: "Antonios Sfingas", members: ["Andreas Panagiotakis", "Giorgos Kampourakis", "Nikitas Nikitas", "Athina Sampalou", "Spyros Efthimiopoulos"] },
+        { name: "High Voltage", lead: "Giannis Violakis", members: ["Serafeim Pergantas", "Adamantia Dimaka", "Leonidas Stavropoulos", "Zoe Efthimiou", "Giorgos Petroulias", "Vasilis Polichronakis", "Christina Smargiannaki", "Nikos Giolekas", "Marios Kritikakis"] }
       ]},
       mkt: { head: "Aliki Daousi", groups: [
-        { name: "Sponsorships & Social Relations", lead: "Georgia Tzenaki", members: ["Apollon Riziotis"] },
-        { name: "Social Media & Graphic Design", lead: "MariaLee Alexaki", members: ["Fey Papastamataki", "Katerina Papageorgiou"] },
-        { name: "Business Plan", lead: "", members: ["Giorgos Asimidis"] }
+        { name: "Sponsorships & Social Relations", lead: "Georgia Tzenaki", members: ["Iasonas Karagiannis", "Apollon Riziotis"] },
+        { name: "Social Media & Graphic Design", lead: "MariaLee Alexaki", members: ["Eirini Tripolitaki", "Fey Papastamataki", "Katerina Papageorgiou"] },
+        { name: "Business Plan", lead: "", members: ["Giorgos Asimidis"] },
+        { name: "Cost & Manufacturing", lead: "", members: ["Elena Daousi"] }
       ]}
     }
   },
@@ -45,7 +45,7 @@ const SEASONS = [
       ]},
       elec: { head: "Andreas Panagiotakis", groups: [
         { name: "Software", lead: "Vasilis Karavanas", members: ["Charalampos Milonakis", "Aristeidis Pitsoulis"] },
-        { name: "Low Voltage", lead: "Andreas Panagiotakis", members: ["Antonis Sfiggas", "Giorgos Kampourakis", "Nikitas Nikitas", "Athina Sampalou", "Elena Daousi"] },
+        { name: "Low Voltage", lead: "Andreas Panagiotakis", members: ["Antonios Sfingas", "Giorgos Kampourakis", "Nikitas Nikitas", "Athina Sampalou", "Elena Daousi"] },
         { name: "High Voltage", lead: "Andreas Panagiotakis", members: ["Leonidas Stavropoulos", "Zoe Efthimiou", "Vasilis Polichronakis", "Serafeim Pergantas", "Christina Smargiannaki", "Giannis Violakis", "Nikos Giolekas", "Marios Kritikakis"] }
       ]},
       mkt: { head: "Aliki Daousi", groups: [
@@ -66,7 +66,7 @@ const SEASONS = [
       ]},
       elec: { head: "Andreas Panagiotakis", groups: [
         { name: "Software", lead: "Vasilis Karavanas", members: ["Serafeim Pergantas", "Giorgos Fragkogiannis"] },
-        { name: "Low Voltage", lead: "Andreas Panagiotakis", members: ["Konstantinos Kyrkos", "Antonis Sfiggas", "Giorgos Kampourakis"] },
+        { name: "Low Voltage", lead: "Andreas Panagiotakis", members: ["Konstantinos Kyrkos", "Antonios Sfingas", "Giorgos Kampourakis"] },
         { name: "EV", lead: "Marios Kritikakis", members: ["Kostas Tserpelis", "Nikos Giolekas", "Zoi Efthimiou", "Charalampos Chondrokoukis", "Ioannis Violakis"] }
       ]},
       mkt: { head: "Stratos Markantonakis", groups: [

@@ -3,12 +3,14 @@
 /* ===== THE CARS =====
    Add a new car by copying a line. Oldest first.
    img: a photo of the car with a transparent background (PNG), cropped tight around the car, e.g. img/car-2027.png
+   trans: the transmission, in English and Greek.
    Leave a spec as null if you don't know it yet. */
+const GEARBOX = { en: "RWD, 6-speed sequential gearbox", el: "Πίσω κίνηση, σειριακό κιβώτιο 6 σχέσεων" };
 const CARS = [
-  { year: 2023, name: "",       img: "img/car-2023.png", acc: 6.5,  top: 120,  weight: 290,  hp: 62,   tq: 58 },
-  { year: 2024, name: "",       img: "img/car-2024.png", acc: 6.5,  top: 120,  weight: 265,  hp: 62,   tq: 58 },
-  { year: 2025, name: "",       img: "img/car-2025.png", acc: 5.9,  top: 125,  weight: 265,  hp: 67,   tq: 69 },
-  { year: 2026, name: "Selene", img: "img/car-2026.png", acc: 5.3,  top: 140,  weight: 255,  hp: 76,   tq: 72 }
+  { year: 2023, name: "Lernaean Hydra", img: "img/car-2023.png", acc: 6.5,  top: 120,  weight: 290,  hp: 62,   tq: 58, trans: GEARBOX },
+  { year: 2024, name: "Ikarus", img: "img/car-2024.png", acc: 6.5,  top: 120,  weight: 265,  hp: 62,   tq: 58, trans: GEARBOX },
+  { year: 2025, name: "Talos", img: "img/car-2025.png", acc: 5.9,  top: 125,  weight: 265,  hp: 67,   tq: 69, trans: GEARBOX },
+  { year: 2026, name: "Selene", img: "img/car-2026.png", acc: 5.3,  top: 140,  weight: 255,  hp: 76,   tq: 72, trans: GEARBOX }
 ];
 
 /* Seconds each car stays on screen before the next one */
@@ -18,7 +20,7 @@ window.PAGE_TEXT = {
   en: {
     carsT1: "FS TUC Racing", carsT2: "Cars",
     sTop: "Top speed", sWeight: "Weight", sHp: "Power", sTq: "Torque",
-    sTrans: "Transmission", sTransVal: "RWD, 6-speed sequential gearbox",
+    sTrans: "Transmission",
     soon: "Specifications coming soon.",
     vs: "vs",
     luT1: "4 seasons.", luT2: "4 cars.",
@@ -32,7 +34,7 @@ window.PAGE_TEXT = {
   el: {
     carsT1: "Τα μονοθέσια", carsT2: "της FS TUC",
     sTop: "Τελική ταχύτητα", sWeight: "Βάρος", sHp: "Ιπποδύναμη", sTq: "Ροπή",
-    sTrans: "Μετάδοση", sTransVal: "Πίσω κίνηση, σειριακό κιβώτιο 6 σχέσεων",
+    sTrans: "Μετάδοση",
     soon: "Τα χαρακτηριστικά έρχονται σύντομα.",
     vs: "σε σχέση με",
     luT1: "4 σεζόν.", luT2: "4 μονοθέσια.",
@@ -99,6 +101,9 @@ window.PAGE_TEXT = {
     visual.classList.remove("missing");
     img.alt = `FSTUC ${car.year}${car.name ? " " + car.name : ""}`;
     img.src = car.img;
+
+    // Transmission, in the current language
+    document.getElementById("carTrans").textContent = car.trans ? car.trans[lang()] : "–";
 
     // Specs
     const hasSpecs = car.acc !== null;
