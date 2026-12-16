@@ -92,6 +92,7 @@ body.dark .topbar,body.dark .menu{color:var(--ink)}
   .sp-contact{grid-template-columns:1fr;gap:18px}
   .sp-hero{height:auto;min-height:calc(100svh - var(--bar-h));padding-top:30vh}
 }
+@media (max-width:900px){.sp-ghost{mix-blend-mode:normal;opacity:.35}}
 @media (max-width:560px){
   .sp-grid,.sp-grid.t-0{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sp-grid.t-3,.sp-grid.t-4{grid-template-columns:repeat(3,minmax(0,1fr))}

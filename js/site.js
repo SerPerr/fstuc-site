@@ -66,28 +66,38 @@
     requestAnimationFrame(tick);
   });
   // Reveal everything that is in view or already scrolled past (also works after jumping down the page)
-  let items = [...document.querySelectorAll(".reveal")];
+  // The browser tells us when an element comes into view, so nothing runs while scrolling.
+  const items = document.querySelectorAll(".reveal");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const check = () => {
-    items = items.filter(el => {
-      if (reduce || el.getBoundingClientRect().top < window.innerHeight * 0.9) {
-        el.classList.add("in"); if (!reduce) counters(el); return false;
-      }
-      return true;
-    });
-  };
-  let ticking = false;
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { check(); ticking = false; }); } };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll);
-  check();
+  const show = el => { el.classList.add("in"); if (!reduce) counters(el); };
+  if (reduce || !("IntersectionObserver" in window)) items.forEach(show);
+  else {
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      // in view, or already above the screen (after jumping down the page)
+      if (e.isIntersecting || e.boundingClientRect.bottom < 0) { show(e.target); io.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -10% 0px" });
+    items.forEach(el => io.observe(el));
+  }
+
+  // Pause things that move (the home video, the sponsors strip) while they are off screen
+  if ("IntersectionObserver" in window) {
+    const vid = document.querySelector(".hero video");
+    const strip = document.getElementById("spMarquee");
+    const io2 = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.target === vid && !reduce) { if (e.isIntersecting) vid.play().catch(() => {}); else vid.pause(); }
+      if (e.target === strip) strip.classList.toggle("off", !e.isIntersecting);
+    }));
+    if (vid) io2.observe(vid);
+    if (strip) io2.observe(strip);
+  }
 }
 
 /* Warm-up: as soon as the page itself has loaded, quietly download in the background
    first the big photos of the whole site, then the sponsor logos,
    so every section and every other page opens with its pictures ready.
    Two files at a time, one after the other, so the video and the page are never held up.
-   Skipped when the visitor has "data saver" on or a very slow connection. */
+   Skipped on phones and tablets (it slows down scrolling there),
+   and when the visitor has "data saver" on or a very slow connection. */
 {
   const PHOTOS = [
     "img/home-sunset.jpg", "img/home-fs.jpg", "img/car-2026.png", "img/home-driver.jpg",
@@ -97,7 +107,8 @@
     "img/subteams-hero.jpg", "img/subteams-join.jpg", "img/members-hero.jpg"
   ];
   const net = navigator.connection;
-  if (!(net && (net.saveData || /2g/.test(net.effectiveType || "")))) {
+  const phone = window.matchMedia("(max-width: 900px), (pointer: coarse)").matches;
+  if (!phone && !(net && (net.saveData || /2g/.test(net.effectiveType || "")))) {
     const start = () => {
       // photos first, then the sponsor logos (only on pages that have the sponsors list)
       const logos = typeof SPONSORS !== "undefined"

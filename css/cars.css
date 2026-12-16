@@ -188,5 +188,14 @@ html{scroll-behavior:smooth}
   .pk .bar{display:none}
 }
 
+/* phones: the same look without the costly blur and big shadows */
+@media (max-width:900px){
+  .glow{filter:none}
+  .car-shadow{filter:none}
+  .car-visual img,.lu-pic img{filter:none}
+  .car-visual.enter img,.car-visual.enter .car-ghost{animation-name:carInM}
+  @keyframes carInM{0%{opacity:0;transform:translateX(18%)}100%{opacity:1;transform:none}}
+}
+
 /* Selene: the photo is a front 3/4 view, so it is drawn a bit smaller to sit in line with the side views */
 .lu-pic img[src*="car-2026"]{max-height:74%}

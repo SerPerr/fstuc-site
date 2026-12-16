@@ -101,6 +101,7 @@ main{background:#0b0b0b;color:#fff}
 .h-track li img{box-sizing:border-box;width:190px;height:100px;padding:14px 22px;background:#fff;object-fit:contain;display:block}
 .h-track li:nth-child(even) img{background:#f1f1f1}
 .h-track li.big img{padding:4px 8px}  /* sponsors marked big: true */
+.h-marquee.off .h-track{animation-play-state:paused}
 @keyframes slide{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 
 /* ===== 8. JOIN ===== */
@@ -127,6 +128,11 @@ main{background:#0b0b0b;color:#fff}
   .h-specs div:nth-child(-n+2){border-bottom:1px solid #2c2c2c}
   .h-result{min-height:0;padding:96px 0}
   .h-result:before{background:#000000c2}
+}
+@media (max-width:900px){
+  /* phones: lighter shadow on the car photo */
+  .h-car-img{filter:none}
+  .h-p3{text-shadow:none}
 }
 @media (max-width:560px){
   .h-nums{gap:28px 20px}
