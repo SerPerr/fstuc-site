@@ -58,9 +58,45 @@ window.PAGE_TEXT = {
   if (box && typeof SPONSORS !== "undefined") {
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     const all = Object.values(SPONSORS).flat();
-    const item = s => `<li${s.big ? ' class="big"' : ""}>${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : esc(s.name)}</li>`;
-    const list = all.map(item).join("");
-    // The list is written twice so the strip can loop without a gap; the copy is hidden from screen readers
-    box.innerHTML = `<div class="h-track" style="--n:${all.length}"><ul>${list}</ul><ul aria-hidden="true">${list}</ul></div>`;
+    const item = (s, i) => `<li class="${s.big ? "big" : ""}${i % 2 ? " alt" : ""}">${s.logo ? `<img src="${esc(s.logo)}" alt="${esc(s.name)}" loading="lazy">` : esc(s.name)}</li>`;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduce) {
+      // No movement: just show every logo
+      box.innerHTML = `<div class="h-track"><ul>${all.map(item).join("")}</ul></div>`;
+    } else {
+      /* Only as many logos as fit on the screen (plus two) exist at any time.
+         When the first one slides out on the left, it is moved to the end and shows the next sponsor.
+         This keeps the strip light, which matters a lot on phones. */
+      const SPEED = 40;                       // pixels per second
+      box.innerHTML = `<div class="h-track"><ul></ul></div>`;
+      box.setAttribute("role", "img");
+      box.setAttribute("aria-label", "Our sponsors: " + all.map(s => s.name).join(", "));
+      const ul = box.querySelector("ul");
+      let next = 0, x = 0, last = 0, running = false;
+      const add = () => { ul.insertAdjacentHTML("beforeend", item(all[next], next)); next = (next + 1) % all.length; };
+      const fill = () => { while (ul.scrollWidth + x < box.clientWidth * 1.3 && ul.children.length < all.length * 2) add(); };
+      fill();
+      const frame = t => {
+        if (!running) return;
+        const dt = last ? Math.min(t - last, 100) : 0; last = t;
+        x -= SPEED * dt / 1000;
+        const first = ul.firstElementChild, w = first.offsetWidth;
+        if (-x >= w) {                        // first logo is fully out: recycle it
+          x += w;
+          first.remove();
+          add();
+        }
+        ul.style.transform = `translate3d(${x}px,0,0)`;
+        requestAnimationFrame(frame);
+      };
+      const start = () => { if (!running) { running = true; last = 0; fill(); requestAnimationFrame(frame); } };
+      const stop = () => { running = false; };
+      // Move only while the strip is on screen
+      if ("IntersectionObserver" in window)
+        new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop())).observe(box);
+      else start();
+      addEventListener("resize", fill);
+    }
   }
 }
