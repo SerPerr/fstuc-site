@@ -114,3 +114,9 @@
   .comps,.hi{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){.comp,.comp:before{transition:none}}
+
+/* very small phones: results in one column so long words fit */
+@media (max-width:360px){
+  .comps,.hi{grid-template-columns:1fr}
+  .best-awards li{white-space:normal}
+}

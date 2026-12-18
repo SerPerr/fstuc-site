@@ -200,3 +200,5 @@ html{scroll-behavior:smooth}
 
 /* Selene: the photo is a front 3/4 view, so it is drawn a bit smaller to sit in line with the side views */
 .lu-pic img[src*="car-2026"]{max-height:74%}
+/* phones: "+15 km/h σε σχέση με 2025" may wrap instead of spilling out */
+@media (max-width:600px){.delta{white-space:normal}}
