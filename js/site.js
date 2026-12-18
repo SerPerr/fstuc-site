@@ -54,6 +54,21 @@
   // Respect "reduce motion": stop the background video
   const v = document.querySelector(".hero video");
   if (v && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); }
+  else if (v) {
+    /* Start the video reliably on iPhone (Safari / Chrome):
+       mark it muted in code too, try again once it has data, and if the phone still
+       refuses to autoplay, start it on the visitor's first touch or scroll. */
+    v.muted = true; v.defaultMuted = true; v.playsInline = true;
+    const tryPlay = () => { if (v.paused) v.play().catch(() => {}); };
+    v.addEventListener("loadeddata", tryPlay, { once: true });
+    v.addEventListener("canplay", tryPlay, { once: true });
+    const onFirst = () => {
+      tryPlay();
+      ["touchstart", "touchend", "scroll", "click", "keydown"].forEach(t => removeEventListener(t, onFirst));
+    };
+    ["touchstart", "touchend", "scroll", "click", "keydown"].forEach(t => addEventListener(t, onFirst, { passive: true }));
+    tryPlay();
+  }
 
   // Fade sections in as they scroll into view (elements with class="reveal")
   const counters = el => el.querySelectorAll("[data-count]").forEach(c => {
