@@ -48,7 +48,7 @@ main{background:#0b0b0b;color:#fff}
 .st-panel{animation:stIn .5s cubic-bezier(.2,.8,.2,1)}
 @keyframes stIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .st-top{display:flex;align-items:center;gap:24px;padding-bottom:26px;border-bottom:1px solid #2c2c2c}
-.st-no{font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(56px,6vw,88px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--red)}
+.st-no{flex:none;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(56px,6vw,88px);line-height:1;color:transparent;-webkit-text-stroke:1px var(--red)}
 .st-dept{margin:0 0 6px;color:var(--red);font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .st-top h3{margin:0;font-family:Orbitron,"Arial Black",sans-serif;font-weight:900;font-size:clamp(24px,3vw,40px);text-transform:uppercase;line-height:1.15}
 .st-photo{display:block;width:100%;aspect-ratio:16/7;object-fit:cover;margin-top:28px}
@@ -89,6 +89,8 @@ main{background:#0b0b0b;color:#fff}
   .st-nav button[aria-selected=true]{background:var(--red);border-color:var(--red)}
   .st-nav button[aria-selected=true] span{color:#fff}
   .st-cols{grid-template-columns:1fr}
+  .st-top{gap:16px}
+  .st-no{font-size:48px}
   .st-cols div,.st-cols div:nth-child(2){border-left:0;padding:22px 0 0}
   .st-cols div:first-child{padding:22px 0}
   .st-cols div:last-child{border-top:1px solid #2c2c2c;margin-top:22px}

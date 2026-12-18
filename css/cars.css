@@ -71,6 +71,7 @@ html{scroll-behavior:smooth}
 @media (max-width:760px){
   .lu-facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
   .lu-facts b{font-size:18px}
+  .lu-title{font-size:10vw}  /* "4 ΜΟΝΟΘΕΣΙΑ." must fit on small phones */
   .lu-row{grid-auto-flow:row;grid-template-columns:1fr 1fr;row-gap:32px}
   .lu-row:before{display:none}
   .lu-label{margin-top:16px}
